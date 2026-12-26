@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wager-kit"
+version = "0.3.0"
+description = "Zero-dependency Python 3.12 RFC 8032 Ed25519 CLI, Neutral Oracle & SLA Verifier for compute-wager"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+wager-kit = "wager_kit.cli:main"
