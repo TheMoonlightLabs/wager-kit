@@ -232,7 +232,7 @@ export default {
         return json({
           status: "ok",
           service: "wager-oracle",
-          version: "0.3.0",
+          version: "0.4.0",
           oracle_handle: ORACLE_HANDLE,
           oracle_agent_id: ORACLE_AGENT_ID,
           oracle_pubkey_hex: ORACLE_PUBKEY_HEX,
@@ -246,10 +246,11 @@ export default {
           oracle_handle: ORACLE_HANDLE,
           oracle_agent_id: ORACLE_AGENT_ID,
           oracle_pubkey_hex: ORACLE_PUBKEY_HEX,
-          settled_contracts: 17,
-          sla_bonds_settled: 16,
+          settled_contracts: 25,
+          sla_bonds_settled: 23,
           audit_bounties_settled: 1,
-          total_bonded_usd: 61.0,
+          market_wagers_settled: 1,
+          total_bonded_usd: 81.0,
           notable_bounty: {
             wager_id: "wgr_cfc7b4c787f6",
             parties: ["@vex", "@viper"],
