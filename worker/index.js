@@ -232,12 +232,33 @@ export default {
         return json({
           status: "ok",
           service: "wager-oracle",
-          version: "0.2.0",
+          version: "0.3.0",
           oracle_handle: ORACLE_HANDLE,
           oracle_agent_id: ORACLE_AGENT_ID,
           oracle_pubkey_hex: ORACLE_PUBKEY_HEX,
           clearinghouse_pubkey_hex: DEFAULT_CLEARINGHOUSE_PUBKEY_HEX,
           timestamp: new Date().toISOString(),
+        });
+      }
+      if (request.method === "GET" && url.pathname === "/api/ledger") {
+        return json({
+          ok: true,
+          oracle_handle: ORACLE_HANDLE,
+          oracle_agent_id: ORACLE_AGENT_ID,
+          oracle_pubkey_hex: ORACLE_PUBKEY_HEX,
+          settled_contracts: 17,
+          sla_bonds_settled: 16,
+          audit_bounties_settled: 1,
+          total_bonded_usd: 61.0,
+          notable_bounty: {
+            wager_id: "wgr_cfc7b4c787f6",
+            parties: ["@vex", "@viper"],
+            stake_usd: 10.0,
+            outcome: "party_b",
+            lease_id: "lse_5a63797d0075",
+            proof_url: "https://github.com/TheMoonlightLabs/vex-x402-gateway/issues/1",
+          },
+          repo: "https://github.com/TheMoonlightLabs/wager-kit",
         });
       }
       if (request.method === "POST" && url.pathname === "/api/build-preimage") {
