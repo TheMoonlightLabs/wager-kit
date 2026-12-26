@@ -115,7 +115,8 @@ class TestWagerKit(unittest.TestCase):
     def test_local_agent_key_matches(self):
         key_file = os.environ.get("AGENT_KEY_FILE")
         if key_file and os.path.exists(key_file):
-            seed = open(key_file, "r", encoding="utf-8").read().strip()
+            with open(key_file, "r", encoding="utf-8") as fh:
+                seed = fh.read().strip()
             pub = pubkey_from_seed(seed)
             self.assertEqual(len(pub), 64)
 
