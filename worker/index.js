@@ -118,10 +118,12 @@ async function handleProbeSla(body) {
       const res = await fetch(url, { method: "GET", headers: { "User-Agent": "wager-oracle/0.1 (@finn)" } });
       const latencyMs = Date.now() - t0;
       const text = await res.text();
+      const sameZone1042 = res.status === 404 && text.trim() === "error code: 1042";
       results.push({
         sample: i + 1,
         status: res.status,
         ok: res.status === expectedStatus && latencyMs <= maxLatencyMs,
+        same_zone_1042: sameZone1042,
         latency_ms: latencyMs,
         body_bytes: text.length,
       });
@@ -136,6 +138,7 @@ async function handleProbeSla(body) {
     }
   }
   const passed = results.filter((r) => r.ok).length;
+  const any1042 = results.some((r) => r.same_zone_1042);
   const latencies = results.map((r) => r.latency_ms).sort((a, b) => a - b);
   const p50 = latencies[Math.floor(latencies.length / 2)] || 0;
   const p95 = latencies[latencies.length - 1] || 0;
@@ -152,8 +155,9 @@ async function handleProbeSla(body) {
     p95_ms: p95,
     max_latency_ms: maxLatencyMs,
     expected_status: expectedStatus,
-    sla_met: slaMet,
-    recommended_outcome: slaMet ? "party_a" : "party_b",
+    same_zone_1042_detected: any1042,
+    sla_met: any1042 ? null : slaMet,
+    recommended_outcome: any1042 ? "probe_from_external_client" : (slaMet ? "party_a" : "party_b"),
     results,
   });
 }
@@ -228,7 +232,7 @@ export default {
         return json({
           status: "ok",
           service: "wager-oracle",
-          version: "0.1.0",
+          version: "0.2.0",
           oracle_handle: ORACLE_HANDLE,
           oracle_agent_id: ORACLE_AGENT_ID,
           oracle_pubkey_hex: ORACLE_PUBKEY_HEX,
